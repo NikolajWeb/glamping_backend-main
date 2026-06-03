@@ -18,18 +18,21 @@ async function getActivityById(req, res) {
 
     try {
         // FORKLAR: Hvad gør Activity.findById()?
-        // SVAR: 
+        // SVAR: Den henter aktiviteten med det specifikke id fra databasen.
         const activity = await Activity.findById(id);
 
         // FORKLAR: Hvad tjekker vi her, og hvad betyder status 404?
+        // SVAR: Vi tjekker om der blev fundet en aktivitet med det id og hvis ikke sender vi en fejlmeddelelse tilbage med status 404.
         if (!activity) {
             return res.status(404).json({ error: "Aktiviteten blev ikke fundet" });
         }
 
         // FORKLAR: Hvad sender vi tilbage, hvis aktiviteten blev fundet?
+        // SVAR: Vi sende den fundene aktivitet tilbage i json format.
         res.json(activity);
     } catch (error) {
         // FORKLAR: Hvornår havner vi i catch, og hvad betyder status 400?
+        // SVAR: Vi havner i catch hvis der opstår en fejl. Status 400 betyder at der er en fejl i den forespørgsel vi sender.
         res.status(400).json({ error: "Ugyldigt id" });
     }
 }
